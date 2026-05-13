@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BI de Empregabilidade TI | SJC</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        
+        /* Ajuste na largura máxima para acomodar 3 botões confortavelmente */
+        .nav-buttons { display: flex; gap: 10px; margin-bottom: 20px; width: 100%; max-width: 600px; }
+        
+        .btn-link { flex: 1; padding: 12px; text-align: center; background: white; color: #1e3a8a; text-decoration: none; border-radius: 10px; font-weight: bold; border: 1px solid #ccc; font-size: 13px; transition: 0.3s; }
+        .btn-link:hover { background: #f8fafc; border-color: #1e3a8a; }
+
+        .card-bi {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        .input-group { 
+            margin-bottom: 8px; 
+            width: 100%; 
+            max-width: 300px; 
+            margin-left: auto; 
+            margin-right: auto;
+            text-align: center;
+        }
+
+        label { 
+            display: block; 
+            font-size: 11px; 
+            color: #64748b; 
+            margin-bottom: 2px; 
+            font-weight: bold; 
+            text-align: center;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #cbd5e1; 
+            outline: none; 
+            font-size: 16px; 
+            text-align: center;
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            max-width: 300px; 
+            margin: 10px auto;
+            padding: 14px;
+            border-radius: 8px;
+            background: #03278b;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .nav-buttons { flex-direction: row; font-size: 11px; }
+            .btn-link { padding: 8px; font-size: 11px; }
+            .card-bi { padding: 20px; width: 95%; }
+            .input-group, input, button { max-width: 260px; }
+        }
+
+        h1, h2, h3 { 
+    color: #03278b; /* Azul padrão do seu projeto */
+    text-align: center; 
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+p { font-size: 12.5px; }
+
+        .status-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 12px; margin-top: 10px; }
+        .critica { background: #fee2e2; color: #991b1b; }
+        .favoravel { background: #dcfce7; color: #166534; }
+        .alerta { background: #fef9c3; color: #854d0e; }
+        .box-sobrevivencia { background: #f0f9ff; border-left: 5px solid #0369a1; padding: 15px; margin-top: 20px; display: none; text-align: left; }
+        ul { padding-left: 20px; font-size: 14px; color: #334155; }
+    </style>
+</head>
+<body>
+<h3>PROJETO MULTIDISCIPLINAR ETEP</h3>
+<p>Jakov, Luiz, Andrey, Nicolas e Vinícius</p>
+<br><br>
+    <h3>EMPREGABILIDADE<br>ANÁLISE IA - BI</h3>
+    <h4>EM TECOLOGIA</h4><br><br>
+    
+    <h2>PROJETO IA SJC</h2>
+    <h4>REALIDADE TECNOLÓGICA</h4><br>
+    <div class="nav-buttons">
+        <a href="index.html" class="btn-link">Home</a>
+        <a href="diagnostico_etarismo.html" class="btn-link">Diagnóstico</a>
+        <a href="tendencias_mercado_ti_sjc.html" class="btn-link">Tendências</a>
+    </div>
+
+    <div class="card-bi">
+        <h2>A REALIDADE DO MERCADO<br>TECNOLÓGICO EM SJC</h2><br>
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+            Mineração aplicada à área de TI<br>(Estágios, Transição e Sênior).
+        </p>
+
+        <div class="input-group">
+            <label>CARGO OU OBJETIVO TI</label>
+            <input type="text" id="cargo" placeholder="Ex: Estágio em Computação...">
+        </div>
+
+        <div class="input-group">
+            <label>SUA IDADE</label>
+            <input type="number" id="idade" placeholder="Ex: 53">
+        </div>
+
+        <button onclick="analisarBI()">GERAR RELATÓRIO DE SOBREVIVÊNCIA</button>
+
+        <div id="resultado" style="margin-top: 25px; display: none; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+            <div id="badgeStatus" class="status-badge"></div>
+            <p id="analiseTexto" style="margin-top: 15px; font-size: 15px; font-weight: 500;"></p>
+            
+            <div class="box-sobrevivencia" id="boxSobrevivencia">
+                <h3>Manual de Sobrevivência (BI)</h3>
+                <ul id="listaDicas"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function analisarBI() {
+        // 1. Captura de dados
+        const cargo = document.getElementById('cargo').value.toLowerCase();
+        const idade = parseInt(document.getElementById('idade').value);
+
+        // Validação simples
+        if (!cargo || isNaN(idade)) { 
+            alert("Por favor, preencha o cargo e a idade!"); 
+            return; 
+        }
+
+        // 2. Identificação de categorias (Palavras-chave)
+        const isEstagio = cargo.includes('estágio') || cargo.includes('estudante') || cargo.includes('estagiário');
+        const isProfessor = cargo.includes('professor') || cargo.includes('docente') || cargo.includes('instrutor') || cargo.includes('mestre');
+        const isVendedor = cargo.includes('venda') || cargo.includes('vendedor') || cargo.includes('sales') || cargo.includes('account');
+        
+        let status = "";
+        let analise = "";
+        let dicas = [];
+        let classeBadge = "";
+
+        // 3. BLOCOS DE LÓGICA (A ordem aqui é fundamental!)
+
+        // REGRA A: PROFESSOR (Prioridade máxima - Autoridade técnica)
+        if (isProfessor) {
+            status = "SITUAÇÃO FAVORÁVEL (ACADÊMICA)";
+            classeBadge = "favoravel";
+            analise = "O cluster tecnológico de SJC valoriza professores com experiência prática. Sua idade é vista como autoridade e senioridade intelectual, não como barreira.";
+            dicas = [
+                "Foque em instituições de ensino técnico e superior (FATEC, ETEP, Univap).",
+                "A demanda por instrutores de IA e Softwares de Engenharia é alta no Parque Tecnológico.",
+                "Considere oferecer treinamentos In-Company para empresas do setor aeroespacial."
+            ];
+        } 
+        // REGRA B: VENDEDOR DE SOFTWARE
+        else if (isVendedor) {
+            status = "SITUAÇÃO FAVORÁVEL (NEGÓCIOS)";
+            classeBadge = "favoravel";
+            analise = "Vendedores seniores são vitais em SJC para traduzir tecnologia complexa em valor de negócio. A maturidade transmite confiança para clientes B2B.";
+            dicas = [
+                "Foque em empresas do Parque Tecnológico que vendem para Indústria 4.0.",
+                "Destaque sua experiência em vendas consultivas e gestão de grandes contas.",
+                "Domine ferramentas de CRM (Salesforce/Hubspot) para reforçar o perfil técnico."
+            ];
+        }
+        // REGRA C: ESTAGIÁRIO 45+ (Risco alto de filtro de RH)
+        else if (isEstagio && idade >= 45) {
+            status = "SITUAÇÃO CRÍTICA";
+            classeBadge = "critica";
+            analise = "O mercado de SJC apresenta bloqueio sistêmico para estagiários acima de 45 anos. Os algoritmos de RH focam em perfis universitários jovens.";
+            dicas = [
+                "Evite portais como Gupy; use contato direto com gestores via LinkedIn.",
+                "Venda-se como 'Profissional em Transição' trazendo sua bagagem anterior como bônus.",
+                "Procure empresas menores onde a maturidade emocional é mais valorizada que a idade."
+            ];
+        } 
+        // REGRA D: SÊNIORES TÉCNICOS 40+ (Cargos operacionais como Dev, Suporte)
+        else if (idade >= 40) {
+            status = "SITUAÇÃO DE ALERTA";
+            classeBadge = "alerta";
+            analise = "Etarismo detectado para cargos puramente operacionais. O mercado de SJC prefere sêniores em funções de liderança, consultoria ou gestão.";
+            dicas = [
+                "Migre sua apresentação para o modelo de Consultoria especializada (PJ).",
+                "Destaque certificações modernas como Cloud (AWS/Azure) e IA.",
+                "Networking no Parque Tecnológico é 10x mais eficaz que currículos frios."
+            ];
+        } 
+        // REGRA E: PADRÃO (Para quem não se encaixou nas acima)
+        else {
+            status = "SITUAÇÃO FAVORÁVEL";
+            classeBadge = "favoravel";
+            analise = "Seu perfil possui alta aderência às demandas atuais do polo tecnológico de São José dos Campos.";
+            dicas = [
+                "Mantenha o foco em tecnologias emergentes (IA Generativa).",
+                "Participe de Meetups locais para fortalecer sua rede de contatos."
+            ];
+        }
+
+        // 4. EXIBIÇÃO DOS RESULTADOS NO HTML
+        document.getElementById('badgeStatus').innerText = status;
+        document.getElementById('badgeStatus').className = "status-badge " + classeBadge;
+        document.getElementById('analiseTexto').innerText = analise;
+        
+        const lista = document.getElementById('listaDicas');
+        lista.innerHTML = ""; // Limpa a lista antes de adicionar novas
+        dicas.forEach(d => {
+            let li = document.createElement('li');
+            li.innerText = d;
+            lista.appendChild(li);
+        });
+
+        // Mostra as caixas de resultado
+        document.getElementById('resultado').style.display = 'block';
+        document.getElementById('boxSobrevivencia').style.display = 'block';
+    }
+</script>
+</body>
+</html>

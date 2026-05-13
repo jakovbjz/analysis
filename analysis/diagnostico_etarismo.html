@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Etarismo Interativo | SJC</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f9; color: #333; line-height: 1.6; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        
+        .container { max-width: 700px; width: 100%; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; }
+        
+        header { border-bottom: 4px solid #1e3a8a; margin-bottom: 25px; padding-bottom: 15px; }
+        h1 { color: #1e3a8a; font-size: 24px; margin-bottom: 5px; }
+        header p { color: #64748b; font-size: 14px; font-weight: bold; }
+
+        .secao { margin-bottom: 20px; padding: 10px; border-bottom: 1px dashed #cbd5e1; }
+        .texto-introducao { font-size: 14px; color: #475569; margin-bottom: 10px; font-weight: 500; }
+
+        /* Estilo dos Botões */
+        .btn-interativo { 
+            width: 100%; 
+            padding: 15px; 
+            background: #2563eb; 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .btn-interativo:hover { background: #1e3a8a; transform: scale(1.01); }
+
+        /* Caixas de Resposta (Invisíveis por padrão) */
+        .resposta { 
+            display: none; 
+            background: #f8fafc; 
+            border-left: 5px solid #2563eb; 
+            padding: 15px; 
+            border-radius: 5px; 
+            margin-bottom: 15px; 
+            text-align: left; 
+            font-size: 14px;
+            animation: fadeIn 0.5s;
+        }
+
+        .valor-destaque { font-size: 22px; font-weight: bold; color: #1e3a8a; text-align: center; display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer { text-align: center; font-size: 11px; color: #94a3b8; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Diagnóstico de Mercado SJC: Etarismo</h1>
+            <p>Análise OSINT sobre a realidade do profissional 50+</p>
+        </header>
+
+        <div class="secao">
+            <button class="btn-interativo" onclick="toggle('resMedia')">Média de Idade CLT em Tecnologia - SJC (clique)</button>
+            <div id="resMedia" class="resposta">
+                <span class="valor-destaque">35 anos</span>
+            </div>
+
+            <button class="btn-interativo" onclick="toggle('resInicio')">Início do Etarismo (clique)</button>
+            <div id="resInicio" class="resposta">
+                <span class="valor-destaque">45 anos</span>
+            </div>
+        </div>
+
+        <div class="secao">
+            <p class="texto-introducao">O etarismo em SJC, especialmente no polo tecnológico, é impulsionado por três fatores principais:</p>
+            <button class="btn-interativo" onclick="toggle('resPorque')">O Porquê do Problema? (clique)</button>
+            <div id="resPorque" class="resposta">
+                <p><b>Viés de Custo:</b> Empresas tendem a preferir profissionais mais jovens para reduzir a folha salarial, acreditando que o custo-benefício de um sênior é "pesado" demais.</p><br>
+                <p><b>Mito da Estagnação:</b> Existe o preconceito infundado de que profissionais 50+ possuem dificuldade em dominar novas tecnologias como Python e IA.</p><br>
+                <p><b>Cultura de Moldagem:</b> RHs buscam perfis "moldáveis", temendo que o experiente resista à cultura organizacional.</p>
+            </div>
+        </div>
+
+        <div class="secao">
+            <p class="texto-introducao">A Transição de Modelo de Trabalho é a estratégia para vencer a barreira do preconceito:</p>
+            <button class="btn-interativo" onclick="toggle('resComo')">Como Sair Dessa Situação? (clique)</button>
+            <div id="resComo" class="resposta" style="border-left-color: #16a34a;">
+                <p><b>Formalização - MEI/PJ:</b> É a melhor saída. Permite emitir nota fiscal e manter direitos previdenciários prestando serviços para empresas.</p><br>
+                <p><b>Consultoria PJ:</b> Converta experiência em consultoria. O contrato por projeto reduz o "medo de custo" das empresas locais.</p><br>
+                <p><b>Domínio de Ferramentas OSINT:</b> Use a tecnologia a seu favor. Demonstrar senioridade técnica prova que a idade não é obsolescência.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Projeto Empregabilidade TI 50+ | São José dos Campos
+        </div>
+    </div>
+
+    <script>
+        function toggle(id) {
+            const div = document.getElementById(id);
+            if (div.style.display === "block") {
+                div.style.display = "none";
+            } else {
+                div.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>

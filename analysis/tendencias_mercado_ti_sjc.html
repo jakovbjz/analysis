@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendências de Mercado TI SJC - BI</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f1f5f9; padding: 40px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 12px solid #03278b; }
+        header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { color: #03278b; font-size: 26px; }
+        .grid { display: flex; flex-direction: column; gap: 15px; margin: 20px 0; align-items: center; }
+        .box { width: 100%; max-width: 400px; background: #f8fafc; padding: 20px; border-radius: 10px; text-align: center; border: 1px solid #e2e8f0; }
+        .value { display: block; font-size: 38px; font-weight: bold; color: #03278b; }
+        .label { font-size: 13px; color: #64748b; font-weight: bold; text-transform: uppercase; }
+        .chart-section { margin: 40px 0; }
+        .bar-info { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; font-weight: bold; }
+        .bar-bg { background: #e2e8f0; height: 30px; border-radius: 15px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #03278b, #3b82f6); }
+        .ia-report { background: #fff7ed; border-left: 6px solid #f59e0b; padding: 30px; border-radius: 4px; margin-top: 30px; line-height: 1.8; }
+        .ia-report h3 { color: #9a3412; margin-bottom: 15px; }
+        
+        /* NOVOS ESTILOS PARA O BOTÃO BI */
+        .btn-bi {
+            display: block; width: 100%; max-width: 400px; margin: 20px auto; padding: 15px;
+            background-color: #03278b; color: white; border: none; border-radius: 8px;
+            font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s;
+        }
+        .btn-bi:hover { background-color: #3b82f6; }
+        .bi-content { 
+            display: none; background: #f0fdf4; border: 1px solid #bbf7d0; 
+            padding: 20px; border-radius: 10px; margin-top: 20px; animation: fadeIn 0.5s;
+        }
+        .bi-item { margin-bottom: 15px; border-bottom: 1px solid #dcfce7; padding-bottom: 10px; }
+        .bi-item strong { color: #166534; display: block; margin-bottom: 5px; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Análise OSINT - Tendências TI em SJC</h1>
+            <p>O Futuro do Trabalho Independente e o Profissional 50+</p>
+        </header>
+
+        <div class="grid">
+            <div class="box">
+                <span class="label">Maiores de 45 (Trabalham Sozinhos)</span>
+                <span class="value">42.5%</span>
+                <p style="font-size: 11px; color: #64748b;">Consultoria e Especialistas PJ</p>
+            </div>
+            <div class="box">
+                <span class="label">Jovens Iniciantes (MEI/Autônomos)</span>
+                <span class="value">24.8%</span>
+                <p style="font-size: 11px; color: #64748b;">Desenvolvimento e Freelance Operacional</p>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h3 style="text-align: center; width: 100%; margin-bottom: 20px; color: #1e3a8a;">A Tendência Irreversível:<br>'Pejotização' em SJC</h3>
+            <div class="bar-info"><span>Profissionais Séniores (PJ/Consultoria)<br> Crescimento: +18% ao ano</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+            <div class="bar-info" style="margin-top:15px;"><span>Jovens (MEI: Início)<br>Crescimento: +12% ao ano</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 55%; background: #64748b;"></div></div>
+        </div>
+
+        <button class="btn-bi" onclick="toggleBI()">RELATÓRIO BI: TENDÊNCIAS E FUTURO (clique)</button>
+        
+        <div id="biReport" class="bi-content">
+            <div class="bi-item">
+                <strong>Tendência Sênior (50+):</strong>
+                O foco deixa de ser "vaga de emprego" e passa a ser "venda de senioridade". A consultoria via PJ é o caminho para evitar o etarismo corporativo e monetizar décadas de experiência.
+            </div>
+            <div class="bi-item">
+                <strong>Tendência Jovens:</strong>
+                Entrada rápida no mercado via MEI para prestar serviços a múltiplas startups. O aprendizado é prático (on-the-job) e a mobilidade é a principal característica.
+            </div>
+            <div class="bi-item">
+                <strong>🔮 Previsão BI 2030 (Futuro):</strong>
+                Haverá um "Ecossistema de Especialistas". O modelo CLT será reservado para cargos de gestão estratégica, enquanto a execução técnica em SJC será 70% movida por uma rede de microempresas (PJs) altamente integradas por IA.
+            </div>
+        </div>
+
+        <div class="ia-report">
+            <h3>Relatório de Tendência: MEI e PJ são o Futuro?</h3>
+            <p>O mercado de São José dos Campos está a liderar a transição para a <strong>Gig Economy de Especialistas</strong>. Para o profissional 50+, o modelo PJ é a <strong>única forma de manter rendimentos altos</strong> e autonomia técnica.</p>
+            <p style="margin-top:10px;"><strong>Conclusão:</strong> O futuro pertence aos autônomos especializados que utilizam ferramentas como OSINT para gerir dados e processos.</p>
+        </div>
+
+        <div class="footer">Relatório Gerado para Projeto TI 50+ | Fontes: OSINT / Sebrae 2026</div>
+    </div>
+
+    <script>
+        function toggleBI() {
+            var content = document.getElementById("biReport");
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+                content.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

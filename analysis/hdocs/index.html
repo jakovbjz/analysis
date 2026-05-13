@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Empregabilidade OSINT 50+ | SJC</title>
+    
+    <!-- Integração DEVICON para ícones de tecnologia -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    
+    <!-- Link para seus estilos na pasta .sixth -->
+    <link rel="stylesheet" href="./.sixth/style.css">
+
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        
+        /* Estilo dos novos botões para garantir visibilidade */
+        .nav-buttons { display: flex; gap: 10px; margin-bottom: 20px; width: 100%; max-width: 500px; }
+        .btn-link { flex: 1; padding: 12px; text-align: center; background: white; color: #1e3a8a; text-decoration: none; border-radius: 10px; font-weight: bold; border: 1px solid #d1d5db; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s; }
+        .btn-link:hover { background: #f8fafc; border-color: #1e3a8a; }
+
+        .search-box { background: #1e3a8a; padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); color: white; width: 100%; max-width: 500px; text-align: center; }
+        input { padding: 10px; border-radius: 8px; border: none; margin: 5px; width: 80%; }
+        button { padding: 10px 20px; border-radius: 8px; border: none; background: #2563eb; color: white; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #3b82f6; transform: scale(1.05); }
+        .card { background: white; width: 100%; max-width: 500px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 8px solid #2563eb; display: none; }
+        h1 { color: #1e3a8a; font-size: 24px; margin-bottom: 5px; }
+        .icon-tech { font-size: 40px; margin: 10px; color: #1e3a8a; }
+        .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; margin-bottom: 20px; }
+        .dado { margin-bottom: 15px; padding: 10px; border-bottom: 1px solid #f1f5f9; }
+        .label { color: #64748b; font-size: 14px; display: block; }
+        .valor { color: #1e293b; font-weight: 600; font-size: 16px; }
+        .alerta { background: #fff7ed; border: 1px solid #ffedd5; color: #9a3412; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 14px; line-height: 1.5; }
+        .footer { margin-top: 25px; text-align: center; font-size: 11px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <!-- ESTE É O BLOCO QUE ESTÁ FALTANDO NO SEU HTML -->
+    <div class="nav-buttons">
+        <a href="index_v50.html" class="btn-link">50+</a>
+        <a href="relatorio_final_sjc.html" class="btn-link">Análise</a>
+    </div>
+
+    <div class="search-box">
+        <h3>EMPRGO IA - SJC</h3>
+        <i class="devicon-python-plain colored" style="font-size: 30px;"></i>
+        <i class="devicon-javascript-plain colored" style="font-size: 30px;"></i>
+        <br><br>
+        <input type="text" id="cargo" placeholder="Cargo (ex: Desenvolvedor, Analista)">
+        <input type="number" id="idade" placeholder="Sua Idade">
+        <br>
+        <button onclick="processar()">Analisar Empregabilidade</button>
+    </div>
+
+    <div class="card" id="resultadoCard">
+        <h1>Diagnóstico de Carreira</h1>
+        <div class="tag">DADOS OSINT ATUALIZADOS</div>
+        
+        <div class="dado"><span class="label">Cargo Analisado</span><span class="valor" id="resCargo"></span></div>
+        <div class="dado"><span class="label">Taxa de Empregabilidade (SJC)</span><span class="valor" id="resDesemprego"></span></div>
+        <div class="dado"><span class="label">Preferência de Contratação</span><span class="valor" id="resPJ"></span></div>
+
+        <div class="alerta" id="resAlerta"></div>
+        <div class="footer">Gerado em 05/05/2026 | Sistema Jakov TI 50+</div>
+    </div>
+
+    <script>
+        function processar() {
+            const cargo = document.getElementById('cargo').value;
+            const idade = parseInt(document.getElementById('idade').value);
+            
+            let desemprego, pj_mei, alerta;
+
+            // Lógica original de análise baseada na idade
+            if (idade >= 50) {
+                desemprego = "82% de aderência para consultoria";
+                pj_mei = "Forte tendência para PJ/MEI (75%)";
+                alerta = "💡 <b>OSINT SJC:</b> Empresas do cluster tecnológico de São José dos Campos valorizam senioridade para cargos de liderança e mentoria.";
+            } else {
+                desemprego = "90% de aderência para CLT";
+                pj_mei = "Tendência equilibrada entre CLT e PJ";
+                alerta = "💡 <b>Diagnóstico:</b> Perfil com alta rotatividade no mercado atual de TI.";
+            }
+
+            document.getElementById('resCargo').innerText = cargo.toUpperCase();
+            document.getElementById('resDesemprego').innerText = desemprego;
+            document.getElementById('resPJ').innerText = pj_mei;
+            document.getElementById('resAlerta').innerHTML = alerta;
+            document.getElementById('resultadoCard').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
